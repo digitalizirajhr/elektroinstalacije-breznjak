@@ -1,0 +1,59 @@
+# robots.txt — elektroinstalacije-breznjak.hr
+# TODO: replace the Sitemap URL below with the real production domain
+
+User-agent: *
+Allow: /
+
+# --- AI answer-engine crawlers: explicitly allowed for AI-answer visibility ---
+
+# OpenAI / ChatGPT
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+# Google (Gemini/Vertex training; standard Googlebot is covered by the * rule above)
+User-agent: Google-Extended
+Allow: /
+
+# Apple Intelligence / Siri
+User-agent: Applebot-Extended
+Allow: /
+
+# Amazon (Alexa+, Rufus)
+User-agent: Amazonbot
+Allow: /
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+
+# DuckDuckGo AI Assist
+User-agent: DuckAssistBot
+Allow: /
+
+# --- Optional: low-value training-only scrapers with a history of ignoring robots.txt anyway ---
+User-agent: CCBot
+Disallow: /
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://www.elektroinstalacije-breznjak.hr/sitemap.xml

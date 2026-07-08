@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #23409C;
+  --color-brand-dark: #1a2f75;
+  --color-brand-light: #3b5fc7;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Small supplementary subset: just the Croatian diacritic letters actually
+   used on the page (Č č Ć ć Đ đ Š š Ž ž), instead of the full ~85KB
+   latin-ext block covering every accented Latin language. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('../fonts/inter-hr-extra.woff2') format('woff2');
+  unicode-range: U+0106-0107, U+010C-010D, U+0110-0111, U+0160-0161, U+017D-017E;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/poppins-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/poppins-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url('../fonts/poppins-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url('../fonts/poppins-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.heading-font {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.nav-active {
+    color: #1e40af;
+    font-weight: 600;
+}
+
+.section-title {
+    position: relative;
+    display: inline-block;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, #1e40af, #3b82f6);
+    border-radius: 3px;
+}
+
+.service-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.gallery-img {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease;
+}
+
+.gallery-card:hover .gallery-img {
+    transform: scale(1.05);
+}
+
+.nav-scrolled {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    background-color: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+}
+
+.hero-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #23409C 100%);
+}
+
+.stat-number {
+    font-variant-numeric: tabular-nums;
+}
+
+.testimonial-card {
+    transition: all 0.3s ease;
+}
+
+.value-pill {
+    background: linear-gradient(90deg, #dbeafe, #eff6ff);
+    border: 1px solid #bfdbfe;
+}
+
+.bolt-icon {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.smooth-scroll {
+    scroll-behavior: smooth;
+}
+
+.work-card {
+    overflow: hidden;
+}
+
+.work-overlay {
+    background: linear-gradient(to bottom, transparent, rgba(15, 23, 42, 0.85));
+}
+
+/* Mobile: always show subtle caption on gallery images */
+@media (max-width: 767px) {
+    .work-overlay {
+        opacity: 1 !important;
+        background: linear-gradient(to bottom, transparent, rgba(15, 23, 42, 0.75));
+    }
+}
+
+/* Inline SVG icon sizing: mimics icon-font behavior so existing
+   text-size utility classes keep controlling apparent icon size */
+.ico {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    flex-shrink: 0;
+    fill: currentColor;
+    vertical-align: -0.125em;
+}
+
+/* Accordion (FAQ): hide the native <details> disclosure triangle,
+   the chevron icon (rotated via group-open:) replaces it */
+summary {
+    list-style: none;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
